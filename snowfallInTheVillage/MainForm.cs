@@ -14,16 +14,16 @@ namespace snowfallInTheVillage
         int[] SnowflakesPointsY = new int[SnowflakesPointsSize];
         double[] SnowflakesPointsSpeed = new double[SnowflakesPointsSize];
 
-        private const int snowflakeDem = 20;
+        private const int SnowflakeDimension = 20;
         private Size snowflakeSize;
 
         private int snowflakeDeltaY = 3;
-        private int snowflakeCoordinateY = -20;
+        private int snowflakeCoordinateY = -40;
 
         private readonly Random random = new();
 
         private System.Windows.Forms.Timer timer;
-        const int timerInterval = 200;
+        private const int TimerInterval = 200;
 
         /// <summary>
         /// Получает изображение снежинки, используемое для отрисовки в анимации снегопада.
@@ -43,14 +43,14 @@ namespace snowfallInTheVillage
         {
             InitializeComponent();
 
-            snowflakeSize = new Size(width: snowflakeDem, height: snowflakeDem);
+            snowflakeSize = new Size(width: SnowflakeDimension, height: SnowflakeDimension);
 
             pictureSnowflakes2 = Properties.Resources.snowflake2;
             pictureVillage = Properties.Resources.village;
 
             System.Windows.Forms.Timer myTimer = new()
             {
-                Interval = timerInterval
+                Interval = TimerInterval
             };
             timer = myTimer;
             timer.Tick += Timer_Tick;
@@ -86,10 +86,6 @@ namespace snowfallInTheVillage
             }
             UpdateFrameBuffer();
             pictureBox1.Image = frameBuffer;
-        }
-
-        private void pictureBox1_Click_1(object sender, EventArgs e)
-        {
             timer.Start();
         }
 

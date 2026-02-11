@@ -36,13 +36,13 @@
             // pictureBox1
             // 
             pictureBox1.BackColor = Color.Transparent;
+            pictureBox1.Dock = DockStyle.Fill;
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(-24, -135);
+            pictureBox1.Location = new Point(0, 0);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(2500, 2500);
+            pictureBox1.Size = new Size(1184, 562);
             pictureBox1.TabIndex = 0;
             pictureBox1.TabStop = false;
-            pictureBox1.Click += pictureBox1_Click_1;
             // 
             // MainForm
             // 
@@ -53,6 +53,7 @@
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1184, 562);
             Controls.Add(pictureBox1);
+            FormBorderStyle = FormBorderStyle.None;
             KeyPreview = true;
             Name = "MainForm";
             Text = "Form1";

@@ -2,13 +2,16 @@ using static System.Windows.Forms.DataFormats;
 
 namespace snowfallInTheVillage
 {
+    /// <summary>
+    /// Основной класс
+    /// </summary>
     internal static class Program
     {
         /// <summary>
-        ///  The main entry point for the application.
+        /// Точка входа
         /// </summary>
         [STAThread]
-        static void Main()
+        public static void Main()
         {
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
@@ -16,11 +19,6 @@ namespace snowfallInTheVillage
             //Application.Run(new MainForm());
             var mainForm = new MainForm();
             Application.Run(mainForm);
-            mainForm.FormClosing += (s, e) =>
-            {
-                e.Cancel = true;
-                mainForm.Hide();
-            };
         }
     }
 }
